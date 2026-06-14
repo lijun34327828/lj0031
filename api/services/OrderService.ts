@@ -1,6 +1,4 @@
 import { orderRepository, type Order, type OrderItem, type OrderStatus } from '../data/OrderRepository'
-import { partRepository } from '../data/PartRepository'
-import type { OrderItemPart } from '../data/OrderRepository'
 
 export interface LogisticsInfo {
   company: string
@@ -17,27 +15,28 @@ export interface AfterSalesInfo {
 }
 
 export interface CreateOrderItem {
-  productId: string
-  productName: string
-  templateId?: string
+  type: 'product' | 'custom'
+  productId?: string
+  customConfig?: {
+    accessoryId: string
+    pendantId: string
+    ropeId: string
+  }
+  name: string
+  image: string
+  price: number
   quantity: number
-  unitPrice: number
-  parts: OrderItemPart[]
 }
 
 export interface CreateOrderParams {
   userId: string
   items: CreateOrderItem[]
   totalAmount: number
-  shippingAddress: {
+  address: {
     name: string
     phone: string
     address: string
-    city: string
-    province: string
-    zipCode?: string
   }
-  remark?: string
 }
 
 class OrderService {
@@ -62,44 +61,21 @@ class OrderService {
   }
 
   async createOrder(params: CreateOrderParams): Promise<Order> {
-    const stockRequirements = new Map<string, { name: string; required: number }>()
-
-    for (const item of params.items) {
-      for (const part of item.parts) {
-        const existing = stockRequirements.get(part.partId)
-        if (existing) {
-          existing.required += part.quantity
-        } else {
-          stockRequirements.set(part.partId, { name: part.partName, required: part.quantity })
-        }
-      }
-    }
-
-    const insufficientStock: string[] = []
-    for (const [partId, req] of stockRequirements) {
-      const part = await partRepository.findById(partId)
-      if (!part || part.stock < req.required) {
-        insufficientStock.push(`${req.name}(需要${req.required}，现有${part?.stock ?? 0})`)
-      }
-    }
-
-    if (insufficientStock.length > 0) {
-      throw new Error(`库存不足：${insufficientStock.join('，')}`)
-    }
-
-    for (const [partId, req] of stockRequirements) {
-      const part = await partRepository.findById(partId)
-      if (part) {
-        await partRepository.update(partId, { stock: part.stock - req.required })
-      }
-    }
+    const items: OrderItem[] = params.items.map((item) => ({
+      type: item.type,
+      productId: item.productId,
+      customConfig: item.customConfig,
+      name: item.name,
+      image: item.image,
+      price: item.price,
+      quantity: item.quantity,
+    }))
 
     return orderRepository.createOrder({
       userId: params.userId,
-      items: params.items,
+      items,
       totalAmount: params.totalAmount,
-      shippingAddress: params.shippingAddress,
-      remark: params.remark,
+      address: params.address,
     })
   }
 
@@ -110,7 +86,7 @@ class OrderService {
   async updateLogistics(id: string, logistics: LogisticsInfo): Promise<Order | null> {
     const order = await orderRepository.findById(id)
     if (!order) return null
-    return orderRepository.update(id, { logistics } as any as Parameters<typeof orderRepository.update>[1])
+    return orderRepository.update(id, { logistics })
   }
 
   async applyRefund(id: string, reason: string, description: string): Promise<Order | null> {
@@ -132,17 +108,16 @@ class OrderService {
     }
 
     return orderRepository.update(id, {
-      status: 'cancelled' as OrderStatus,
-      afterSales: afterSales as any,
-    } as any as Parameters<typeof orderRepository.update>[1])
+      status: 'refunding',
+      afterSales,
+    })
   }
 
   async addAfterSalesMessage(id: string, sender: 'user' | 'admin', content: string): Promise<Order | null> {
     const order = await orderRepository.findById(id)
     if (!order) return null
 
-    const anyOrder = order as any
-    const afterSales: AfterSalesInfo = anyOrder.afterSales || {
+    const afterSales: AfterSalesInfo = order.afterSales || {
       reason: '',
       description: '',
       status: 'pending',
@@ -156,7 +131,7 @@ class OrderService {
       time: new Date().toISOString(),
     })
 
-    return orderRepository.update(id, { afterSales: afterSales as any } as any as Parameters<typeof orderRepository.update>[1])
+    return orderRepository.update(id, { afterSales })
   }
 }
 

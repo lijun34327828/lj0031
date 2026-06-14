@@ -9,7 +9,7 @@ router.get('/', async (req: Request, res: Response): Promise<void> => {
     const products = await productService.getProducts({
       category: category as string,
       keyword: keyword as string,
-      sort: sort as 'createdAt' | 'basePrice' | 'name',
+      sort: sort as 'createdAt' | 'price' | 'name' | 'sales',
     })
     res.json({ success: true, data: products })
   } catch (error) {

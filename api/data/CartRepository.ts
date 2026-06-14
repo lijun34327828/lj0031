@@ -1,17 +1,20 @@
 import { Repository, BaseEntity } from './repository'
 
-export interface CartItemPart {
-  partId: string
-  quantity: number
+export interface CartItemCustomConfig {
+  accessoryId: string
+  pendantId: string
+  ropeId: string
 }
 
 export interface CartItem {
   id: string
-  productId: string
-  templateId?: string
+  type: 'product' | 'custom'
+  productId?: string
+  customConfig?: CartItemCustomConfig
+  name: string
+  image: string
+  price: number
   quantity: number
-  unitPrice: number
-  parts: CartItemPart[]
   addedAt: string
 }
 

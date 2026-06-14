@@ -1,19 +1,20 @@
 import { Repository, BaseEntity } from './repository'
 
-export interface ProductPart {
-  partId: string
-  quantity: number
+export interface ProductSpec {
+  name: string
+  value: string
 }
 
 export interface Product extends BaseEntity {
   name: string
-  description?: string
   category: string
-  basePrice: number
-  image?: string
-  parts: ProductPart[]
-  isCustomizable: boolean
-  tags?: string[]
+  price: number
+  stock: number
+  images: string[]
+  description: string
+  specs: ProductSpec[]
+  sales: number
+  isHot: boolean
 }
 
 class ProductRepository extends Repository<Product> {
@@ -26,11 +27,6 @@ class ProductRepository extends Repository<Product> {
     return items.filter((item) => item.category === category)
   }
 
-  async findCustomizable(): Promise<Product[]> {
-    const items = await this.findAll()
-    return items.filter((item) => item.isCustomizable)
-  }
-
   async search(keyword: string): Promise<Product[]> {
     const items = await this.findAll()
     const kw = keyword.toLowerCase()
@@ -38,8 +34,7 @@ class ProductRepository extends Repository<Product> {
       (item) =>
         item.name.toLowerCase().includes(kw) ||
         item.description?.toLowerCase().includes(kw) ||
-        item.category.toLowerCase().includes(kw) ||
-        item.tags?.some((tag) => tag.toLowerCase().includes(kw))
+        item.category.toLowerCase().includes(kw)
     )
   }
 }

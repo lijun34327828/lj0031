@@ -86,8 +86,14 @@ export default function ProductDetail() {
     setQuantity(newQty);
   }
 
-  async function handleAddToCart() {
-    if (!product || !user) return;
+  async function handleAddToCart(): Promise<boolean> {
+    if (!product) return false;
+    if (!user) {
+      if (confirm('请先登录后再购买，是否跳转到登录页？')) {
+        navigate('/login');
+      }
+      return false;
+    }
     try {
       await addToCart({
         userId: user.id,
@@ -99,14 +105,19 @@ export default function ProductDetail() {
         quantity,
       });
       alert('已加入购物车');
+      return true;
     } catch (error) {
       console.error('加入购物车失败:', error);
+      alert('加入购物车失败，请重试');
+      return false;
     }
   }
 
-  function handleBuyNow() {
-    handleAddToCart();
-    navigate('/cart');
+  async function handleBuyNow() {
+    const success = await handleAddToCart();
+    if (success) {
+      navigate('/cart?autoSelect=1');
+    }
   }
 
   if (loading) {

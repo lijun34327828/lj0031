@@ -1,22 +1,43 @@
 import { Repository, BaseEntity } from './repository'
 
-export interface OrderItemPart {
-  partId: string
-  partName: string
-  quantity: number
-  unitPrice: number
+export interface OrderItemCustomConfig {
+  accessoryId: string
+  pendantId: string
+  ropeId: string
 }
 
 export interface OrderItem {
-  productId: string
-  productName: string
-  templateId?: string
+  type: 'product' | 'custom'
+  productId?: string
+  customConfig?: OrderItemCustomConfig
+  name: string
+  image: string
+  price: number
   quantity: number
-  unitPrice: number
-  parts: OrderItemPart[]
 }
 
-export type OrderStatus = 'pending' | 'paid' | 'processing' | 'shipped' | 'delivered' | 'cancelled'
+export type OrderStatus =
+  | 'pending_making'
+  | 'making'
+  | 'pending_shipment'
+  | 'shipped'
+  | 'delivered'
+  | 'refunding'
+  | 'refunded'
+
+export interface Logistics {
+  company: string
+  trackingNo: string
+  timeline: { time: string; status: string; location?: string }[]
+}
+
+export interface AfterSales {
+  reason: string
+  description: string
+  status: 'pending' | 'processing' | 'resolved' | 'rejected'
+  messages: { sender: 'user' | 'admin'; content: string; time: string }[]
+  createdAt: string
+}
 
 export interface Order extends BaseEntity {
   orderNo: string
@@ -24,18 +45,13 @@ export interface Order extends BaseEntity {
   items: OrderItem[]
   totalAmount: number
   status: OrderStatus
-  shippingAddress: {
+  logistics?: Logistics
+  afterSales?: AfterSales
+  address: {
     name: string
     phone: string
     address: string
-    city: string
-    province: string
-    zipCode?: string
   }
-  paidAt?: string
-  shippedAt?: string
-  deliveredAt?: string
-  remark?: string
 }
 
 class OrderRepository extends Repository<Order> {
@@ -61,12 +77,7 @@ class OrderRepository extends Repository<Order> {
   }
 
   async updateStatus(id: string, status: OrderStatus): Promise<Order | null> {
-    const now = new Date().toISOString()
-    const data: Partial<Order> = { status }
-    if (status === 'paid') data.paidAt = now
-    if (status === 'shipped') data.shippedAt = now
-    if (status === 'delivered') data.deliveredAt = now
-    return this.update(id, data)
+    return this.update(id, { status })
   }
 
   protected generateOrderNo(): string {
@@ -82,7 +93,7 @@ class OrderRepository extends Repository<Order> {
     return this.create({
       ...data,
       orderNo: this.generateOrderNo(),
-      status: 'pending',
+      status: 'pending_making',
     })
   }
 }

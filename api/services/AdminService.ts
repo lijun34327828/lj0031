@@ -23,6 +23,8 @@ function formatDate(date: Date): string {
   return `${yyyy}-${mm}-${dd}`
 }
 
+const NON_SALES_STATUSES = new Set(['refunded', 'refunding'])
+
 class AdminService {
   async getDashboardStats(): Promise<DashboardStats> {
     const [orders, parts, products] = await Promise.all([
@@ -35,14 +37,14 @@ class AdminService {
     const todayOrders = orders.filter((o) => new Date(o.createdAt) >= todayStart)
 
     const todaySales = todayOrders.reduce(
-      (sum, o) => sum + (o.status !== 'cancelled' ? o.totalAmount : 0),
+      (sum, o) => sum + (!NON_SALES_STATUSES.has(o.status) ? o.totalAmount : 0),
       0
     )
 
     const lowStockCount = parts.filter((p) => p.stock <= 10).length
 
     const pendingOrders = orders.filter(
-      (o) => o.status === 'pending' || o.status === 'paid' || o.status === 'processing'
+      (o) => o.status === 'pending_making' || o.status === 'making' || o.status === 'pending_shipment'
     ).length
 
     const last7Days: { date: string; amount: number }[] = []
@@ -55,7 +57,7 @@ class AdminService {
       const dayAmount = orders
         .filter((o) => {
           const createdAt = new Date(o.createdAt)
-          return createdAt >= day && createdAt < dayEnd && o.status !== 'cancelled'
+          return createdAt >= day && createdAt < dayEnd && !NON_SALES_STATUSES.has(o.status)
         })
         .reduce((sum, o) => sum + o.totalAmount, 0)
 
@@ -64,12 +66,12 @@ class AdminService {
 
     const categorySalesMap = new Map<string, number>()
     for (const order of orders) {
-      if (order.status === 'cancelled') continue
+      if (NON_SALES_STATUSES.has(order.status)) continue
       for (const item of order.items) {
         const product = products.find((p) => p.id === item.productId)
         if (product) {
           const current = categorySalesMap.get(product.category) || 0
-          categorySalesMap.set(product.category, current + item.unitPrice * item.quantity)
+          categorySalesMap.set(product.category, current + item.price * item.quantity)
         }
       }
     }

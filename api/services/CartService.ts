@@ -1,13 +1,13 @@
-import { cartRepository, type Cart, type CartItem, type CartItemPart } from '../data/CartRepository'
-import { productRepository } from '../data/ProductRepository'
+import { cartRepository, type Cart, type CartItem } from '../data/CartRepository'
 
 export interface AddCartItemParams {
   userId: string
   type: 'product' | 'custom'
   productId?: string
-  templateId?: string
   customConfig?: {
-    parts: Array<{ partId: string; quantity: number }>
+    accessoryId: string
+    pendantId: string
+    ropeId: string
   }
   name: string
   image: string
@@ -21,28 +21,19 @@ class CartService {
   }
 
   async addItem(params: AddCartItemParams): Promise<Cart> {
-    const { userId, productId, templateId, customConfig, price, quantity } = params
+    const { userId, type, productId, customConfig, name, image, price, quantity } = params
 
-    let parts: CartItemPart[] = []
-    if (customConfig?.parts) {
-      parts = customConfig.parts
-    } else if (productId) {
-      const product = await productRepository.findById(productId)
-      if (product) {
-        parts = product.parts.map((p) => ({
-          partId: p.partId,
-          quantity: p.quantity * quantity,
-        }))
-      }
+    const itemData: Omit<CartItem, 'id' | 'addedAt'> = {
+      type,
+      productId: productId || undefined,
+      customConfig: customConfig || undefined,
+      name,
+      image,
+      price,
+      quantity,
     }
 
-    return cartRepository.addItem(userId, {
-      productId: productId ?? '',
-      templateId,
-      quantity,
-      unitPrice: price,
-      parts,
-    })
+    return cartRepository.addItem(userId, itemData)
   }
 
   async updateItemQuantity(userId: string, itemId: string, quantity: number): Promise<Cart | null> {

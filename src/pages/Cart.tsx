@@ -1,5 +1,5 @@
-import { useState, useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect, useMemo, useRef } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import {
   ShoppingCart,
   Trash2,
@@ -25,6 +25,7 @@ const SHIPPING_FEE = 0;
 
 export default function Cart() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { items, loading, cartCount, fetchCart, updateQuantity, removeItem } = useCartStore();
   const { user } = useUserStore();
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
@@ -36,12 +37,22 @@ export default function Cart() {
     address: '',
   });
   const [addressErrors, setAddressErrors] = useState<Partial<CreateOrderAddress>>({});
+  const autoSelectRef = useRef(false);
 
   useEffect(() => {
     if (user) {
       fetchCart(user.id);
     }
   }, [user, fetchCart]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const shouldAutoSelect = params.get('autoSelect') === '1';
+    if (!loading && items.length > 0 && shouldAutoSelect && !autoSelectRef.current) {
+      setSelectedIds(new Set(items.map((item) => item.id)));
+      autoSelectRef.current = true;
+    }
+  }, [items, loading, location.search]);
 
   const toggleSelectAll = () => {
     if (selectedIds.size === items.length) {

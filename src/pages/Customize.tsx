@@ -96,14 +96,16 @@ export default function Customize() {
     setTemplateName('');
   };
 
-  const handleAddToCart = async () => {
+  const handleAddToCart = async (): Promise<boolean> => {
     if (!accessory || !pendant || !rope) {
       alert('请选择完整的配件、吊坠和绳款');
-      return;
+      return false;
     }
     if (!user) {
-      alert('请先登录');
-      return;
+      if (confirm('请先登录后再购买，是否跳转到登录页？')) {
+        navigate('/login');
+      }
+      return false;
     }
 
     const cartData: CartAddData = {
@@ -123,18 +125,19 @@ export default function Customize() {
     try {
       await addToCart(cartData);
       alert('已加入购物车');
+      return true;
     } catch (error) {
       console.error('加入购物车失败:', error);
-      alert('加入购物车失败');
+      alert('加入购物车失败，请重试');
+      return false;
     }
   };
 
-  const handleCheckoutNow = () => {
-    if (!accessory || !pendant || !rope) {
-      alert('请选择完整的配件、吊坠和绳款');
-      return;
+  const handleCheckoutNow = async () => {
+    const success = await handleAddToCart();
+    if (success) {
+      navigate('/cart?autoSelect=1');
     }
-    navigate('/checkout');
   };
 
   const hasAllParts = accessory && pendant && rope;

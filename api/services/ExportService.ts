@@ -63,6 +63,8 @@ function filterByDate<T extends { createdAt: string }>(items: T[], startDate?: s
   })
 }
 
+const NON_SALES_STATUSES = new Set(['refunded', 'refunding'])
+
 class ExportService {
   async exportOrders(params: ExportOrdersParams = {}): Promise<ExportResult> {
     const { format = 'csv', startDate, endDate } = params
@@ -76,16 +78,10 @@ class ExportService {
       status: order.status,
       totalAmount: order.totalAmount,
       itemCount: order.items.reduce((sum, item) => sum + item.quantity, 0),
-      recipient: order.shippingAddress?.name ?? '',
-      phone: order.shippingAddress?.phone ?? '',
-      address: order.shippingAddress?.address ?? '',
-      city: order.shippingAddress?.city ?? '',
-      province: order.shippingAddress?.province ?? '',
-      remark: order.remark ?? '',
+      recipient: order.address?.name ?? '',
+      phone: order.address?.phone ?? '',
+      address: order.address?.address ?? '',
       createdAt: order.createdAt,
-      paidAt: order.paidAt ?? '',
-      shippedAt: order.shippedAt ?? '',
-      deliveredAt: order.deliveredAt ?? '',
     }))
 
     const content = formatData(flatOrders, format)
@@ -135,7 +131,7 @@ class ExportService {
     orders = filterByDate(orders, startDate, endDate)
     const format: ExportFormat = 'csv'
 
-    const validOrders = orders.filter((o) => o.status !== 'cancelled')
+    const validOrders = orders.filter((o) => !NON_SALES_STATUSES.has(o.status))
     const salesRows: Record<string, any>[] = []
 
     for (const order of validOrders) {
@@ -145,12 +141,12 @@ class ExportService {
           orderId: order.id,
           orderNo: order.orderNo,
           orderStatus: order.status,
-          productId: item.productId,
-          productName: product?.name ?? item.productName,
+          productId: item.productId ?? '',
+          productName: product?.name ?? item.name,
           category: product?.category ?? '',
           quantity: item.quantity,
-          unitPrice: item.unitPrice,
-          subtotal: item.unitPrice * item.quantity,
+          unitPrice: item.price,
+          subtotal: item.price * item.quantity,
           orderDate: order.createdAt,
         })
       }

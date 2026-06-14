@@ -1,6 +1,6 @@
 import { productRepository, type Product } from '../data/ProductRepository'
 
-export type ProductSortField = 'createdAt' | 'basePrice' | 'name'
+export type ProductSortField = 'createdAt' | 'price' | 'name' | 'sales'
 export type ProductSortOrder = 'asc' | 'desc'
 
 export interface GetProductsParams {
@@ -25,8 +25,7 @@ class ProductService {
         (p) =>
           p.name.toLowerCase().includes(kw) ||
           p.description?.toLowerCase().includes(kw) ||
-          p.category.toLowerCase().includes(kw) ||
-          p.tags?.some((tag) => tag.toLowerCase().includes(kw))
+          p.category.toLowerCase().includes(kw)
       )
     }
 
@@ -36,8 +35,11 @@ class ProductService {
         case 'name':
           comparison = a.name.localeCompare(b.name)
           break
-        case 'basePrice':
-          comparison = a.basePrice - b.basePrice
+        case 'price':
+          comparison = a.price - b.price
+          break
+        case 'sales':
+          comparison = a.sales - b.sales
           break
         case 'createdAt':
         default:
