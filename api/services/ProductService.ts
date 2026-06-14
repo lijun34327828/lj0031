@@ -10,6 +10,12 @@ export interface GetProductsParams {
   order?: ProductSortOrder
 }
 
+export interface UpdateStockResult {
+  success: boolean
+  message: string
+  product?: Product
+}
+
 class ProductService {
   async getProducts(params: GetProductsParams = {}): Promise<Product[]> {
     const { category, keyword, sort = 'createdAt', order = 'desc' } = params
@@ -66,6 +72,19 @@ class ProductService {
 
   async deleteProduct(id: string): Promise<boolean> {
     return productRepository.delete(id)
+  }
+
+  async updateStock(id: string, quantity: number): Promise<UpdateStockResult> {
+    const product = await productRepository.findById(id)
+    if (!product) {
+      return { success: false, message: '商品不存在' }
+    }
+    const newStock = product.stock + quantity
+    if (newStock < 0) {
+      return { success: false, message: '库存不足' }
+    }
+    const updatedProduct = await productRepository.update(id, { stock: newStock })
+    return { success: true, message: '库存调整成功', product: updatedProduct || undefined }
   }
 }
 

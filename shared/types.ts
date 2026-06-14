@@ -63,7 +63,8 @@ export type OrderStatus =
   | 'shipped'
   | 'delivered'
   | 'refunding'
-  | 'refunded';
+  | 'refunded'
+  | 'cancelled';
 
 export interface OrderItem {
   type: 'product' | 'custom';

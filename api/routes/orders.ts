@@ -94,4 +94,30 @@ router.post('/:id/aftersales-message', async (req: Request, res: Response): Prom
   }
 })
 
+router.post('/:id/cancel', async (req: Request, res: Response): Promise<void> => {
+  try {
+    const result = await orderService.cancelOrder(req.params.id)
+    if (!result) {
+      res.status(404).json({ success: false, error: '订单不存在' })
+      return
+    }
+    res.json({ success: true, data: result })
+  } catch (error) {
+    res.status(400).json({ success: false, error: (error as Error).message })
+  }
+})
+
+router.post('/:id/complete-refund', async (req: Request, res: Response): Promise<void> => {
+  try {
+    const result = await orderService.completeRefund(req.params.id)
+    if (!result) {
+      res.status(404).json({ success: false, error: '订单不存在' })
+      return
+    }
+    res.json({ success: true, data: result })
+  } catch (error) {
+    res.status(400).json({ success: false, error: (error as Error).message })
+  }
+})
+
 export default router

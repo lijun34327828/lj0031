@@ -1,1 +1,95 @@
-[]
+[
+  {
+    "userId": "usr002",
+    "items": [
+      {
+        "type": "product",
+        "productId": "prod008",
+        "name": "月光石心形情侣项链",
+        "image": "https://picsum.photos/seed/prod008_1/600/600",
+        "price": 498,
+        "quantity": 1
+      }
+    ],
+    "totalAmount": 498,
+    "orderNo": "20260614QMNVD2",
+    "status": "pending_making",
+    "id": "1781412464747-j83ywg4i",
+    "createdAt": "2026-06-14T04:47:44.747Z",
+    "updatedAt": "2026-06-14T04:47:44.747Z"
+  },
+  {
+    "userId": "test-user",
+    "items": [
+      {
+        "type": "custom",
+        "customConfig": {
+          "accessoryId": "pen002",
+          "pendantId": "pen001",
+          "ropeId": "pen003"
+        },
+        "name": "测试定制饰品",
+        "image": "https://picsum.photos/seed/pen001/400/400",
+        "price": 99,
+        "quantity": 1
+      }
+    ],
+    "totalAmount": 99,
+    "address": {
+      "name": "测试用户",
+      "phone": "13800000000",
+      "address": "测试地址"
+    },
+    "orderNo": "20260614VMI77J",
+    "status": "cancelled",
+    "id": "1781418826827-dxqxd6tq",
+    "createdAt": "2026-06-14T06:33:46.827Z",
+    "updatedAt": "2026-06-14T06:33:46.863Z"
+  },
+  {
+    "userId": "test-user-refund",
+    "items": [
+      {
+        "type": "custom",
+        "customConfig": {
+          "accessoryId": "pen001",
+          "pendantId": "pen001",
+          "ropeId": "pen001"
+        },
+        "name": "退款测试定制",
+        "image": "https://picsum.photos/seed/pen001/400/400",
+        "price": 100,
+        "quantity": 1
+      }
+    ],
+    "totalAmount": 100,
+    "address": {
+      "name": "退款测试",
+      "phone": "13900000000",
+      "address": "测试地址"
+    },
+    "orderNo": "20260614KVYLZC",
+    "status": "refunded",
+    "id": "1781418977676-g2qt9st1",
+    "createdAt": "2026-06-14T06:36:17.676Z",
+    "updatedAt": "2026-06-14T06:36:17.725Z",
+    "afterSales": {
+      "reason": "不喜欢",
+      "description": "测试退款流程",
+      "status": "resolved",
+      "messages": [
+        {
+          "sender": "user",
+          "content": "测试退款流程",
+          "time": "2026-06-14T06:36:17.711Z"
+        },
+        {
+          "sender": "admin",
+          "content": "退款已完成，库存已返还",
+          "time": "2026-06-14T06:36:17.724Z"
+        }
+      ],
+      "createdAt": "2026-06-14T06:36:17.711Z"
+    }
+  }
+]

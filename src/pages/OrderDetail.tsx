@@ -48,6 +48,7 @@ function normalizeStatus(status: string): OrderStatus {
     aftersales: 'refunding',
     refunding: 'refunding',
     refunded: 'refunded',
+    cancelled: 'cancelled',
   };
   return statusMap[status] || 'pending_making';
 }
@@ -240,12 +241,13 @@ export default function OrderDetail() {
   const handleAction = async (action: string) => {
     switch (action) {
       case 'cancel':
-        if (confirm('确定要取消该订单吗？')) {
+        if (confirm('确定要取消该订单吗？取消后库存将自动返还。')) {
           try {
-            const updated = await ordersApi.updateStatus(order.id, 'refunded');
+            const updated = await ordersApi.cancelOrder(order.id);
             setOrder(normalizeOrder(updated));
           } catch (err) {
             console.error('取消订单失败:', err);
+            alert((err as Error).message || '取消订单失败');
           }
         }
         break;

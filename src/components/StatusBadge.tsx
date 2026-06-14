@@ -34,6 +34,10 @@ const statusConfig: Record<OrderStatus, { label: string; className: string }> = 
     label: '已退款',
     className: 'bg-gray-500/15 text-gray-400 border-gray-500/30',
   },
+  cancelled: {
+    label: '已取消',
+    className: 'bg-stone-500/15 text-stone-400 border-stone-500/30',
+  },
 };
 
 export default function StatusBadge({ status }: StatusBadgeProps) {

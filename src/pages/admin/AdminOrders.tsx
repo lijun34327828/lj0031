@@ -33,16 +33,18 @@ const STATUS_TABS: { key: TabKey; label: string }[] = [
   { key: 'delivered', label: '已签收' },
   { key: 'refunding', label: '售后中' },
   { key: 'refunded', label: '已退款' },
+  { key: 'cancelled', label: '已取消' },
 ];
 
 const STATUS_FLOW: Record<OrderStatus, OrderStatus[]> = {
-  pending_making: ['making', 'refunded'],
-  making: ['pending_shipment', 'refunded'],
-  pending_shipment: ['shipped', 'refunded'],
+  pending_making: ['making', 'cancelled'],
+  making: ['pending_shipment', 'cancelled'],
+  pending_shipment: ['shipped', 'cancelled'],
   shipped: ['delivered'],
   delivered: ['refunding'],
   refunding: ['refunded', 'delivered'],
   refunded: [],
+  cancelled: [],
 };
 
 const STATUS_FLOW_LABEL: Record<OrderStatus, string> = {
@@ -53,6 +55,7 @@ const STATUS_FLOW_LABEL: Record<OrderStatus, string> = {
   delivered: '申请售后',
   refunding: '完成退款',
   refunded: '',
+  cancelled: '',
 };
 
 function formatDate(dateStr: string): string {
@@ -148,15 +151,26 @@ export default function AdminOrders() {
 
   const handleStatusUpdate = async (nextStatus: OrderStatus) => {
     if (!detailOrder) return;
-    if (!confirm(`确定要将订单状态变更为"${STATUS_TABS.find((t) => t.key === nextStatus)?.label}"吗？`)) return;
+    const label = STATUS_TABS.find((t) => t.key === nextStatus)?.label;
+    let confirmMsg = `确定要将订单状态变更为"${label}"吗？`;
+    if (nextStatus === 'cancelled') confirmMsg = '确定要取消该订单吗？取消后库存将自动返还。';
+    if (nextStatus === 'refunded') confirmMsg = '确定要完成退款吗？完成后库存将自动返还。';
+    if (!confirm(confirmMsg)) return;
     setStatusUpdating(true);
     try {
-      const updated = await ordersApi.updateStatus(detailOrder.id, nextStatus);
+      let updated: Order;
+      if (nextStatus === 'cancelled') {
+        updated = await ordersApi.cancelOrder(detailOrder.id);
+      } else if (nextStatus === 'refunded') {
+        updated = await ordersApi.completeRefund(detailOrder.id);
+      } else {
+        updated = await ordersApi.updateStatus(detailOrder.id, nextStatus);
+      }
       setDetailOrder(updated);
       fetchOrders();
     } catch (error) {
       console.error('状态更新失败:', error);
-      alert('状态更新失败');
+      alert((error as Error).message || '状态更新失败');
     } finally {
       setStatusUpdating(false);
     }

@@ -65,4 +65,18 @@ router.delete('/:id', async (req: Request, res: Response): Promise<void> => {
   }
 })
 
+router.put('/:id/stock', async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { stock } = req.body
+    const result = await productService.updateStock(req.params.id, stock)
+    if (!result.success) {
+      res.status(400).json({ success: false, error: result.message })
+      return
+    }
+    res.json({ success: true, data: result.product })
+  } catch (error) {
+    res.status(500).json({ success: false, error: (error as Error).message })
+  }
+})
+
 export default router

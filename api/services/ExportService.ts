@@ -63,7 +63,7 @@ function filterByDate<T extends { createdAt: string }>(items: T[], startDate?: s
   })
 }
 
-const NON_SALES_STATUSES = new Set(['refunded', 'refunding'])
+const NON_SALES_STATUSES = new Set(['refunded', 'refunding', 'cancelled'])
 
 class ExportService {
   async exportOrders(params: ExportOrdersParams = {}): Promise<ExportResult> {

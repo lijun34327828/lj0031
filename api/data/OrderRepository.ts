@@ -24,6 +24,7 @@ export type OrderStatus =
   | 'delivered'
   | 'refunding'
   | 'refunded'
+  | 'cancelled'
 
 export interface Logistics {
   company: string

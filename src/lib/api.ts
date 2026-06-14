@@ -339,6 +339,7 @@ function normalizeStatus(status: string): OrderStatus {
     aftersales: 'refunding',
     refunding: 'refunding',
     refunded: 'refunded',
+    cancelled: 'cancelled',
   }
   return statusMap[status] || 'pending_making'
 }
@@ -471,6 +472,20 @@ export const ordersApi = {
     const raw = await request<any>(`/orders/${id}/aftersales-message`, {
       method: 'POST',
       body: JSON.stringify({ sender, content }),
+    })
+    return normalizeOrder(raw)
+  },
+
+  cancelOrder: async (id: string): Promise<Order> => {
+    const raw = await request<any>(`/orders/${id}/cancel`, {
+      method: 'POST',
+    })
+    return normalizeOrder(raw)
+  },
+
+  completeRefund: async (id: string): Promise<Order> => {
+    const raw = await request<any>(`/orders/${id}/complete-refund`, {
+      method: 'POST',
     })
     return normalizeOrder(raw)
   },

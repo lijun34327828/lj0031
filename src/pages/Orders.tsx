@@ -9,7 +9,7 @@ import LoadingSpinner from '@/components/LoadingSpinner';
 import { cn } from '@/lib/utils';
 import type { Order, OrderStatus, OrderItem } from '@shared/types';
 
-type TabKey = 'all' | 'pending_making' | 'pending_shipment' | 'delivered' | 'refunding';
+type TabKey = 'all' | 'pending_making' | 'pending_shipment' | 'delivered' | 'refunding' | 'cancelled';
 
 const TABS: { key: TabKey; label: string }[] = [
   { key: 'all', label: '全部' },
@@ -17,6 +17,7 @@ const TABS: { key: TabKey; label: string }[] = [
   { key: 'pending_shipment', label: '待发货' },
   { key: 'delivered', label: '已签收' },
   { key: 'refunding', label: '售后' },
+  { key: 'cancelled', label: '已取消' },
 ];
 
 function normalizeStatus(status: string): OrderStatus {
@@ -31,6 +32,7 @@ function normalizeStatus(status: string): OrderStatus {
     aftersales: 'refunding',
     refunding: 'refunding',
     refunded: 'refunded',
+    cancelled: 'cancelled',
   };
   return statusMap[status] || 'pending_making';
 }
@@ -120,6 +122,9 @@ export default function Orders() {
         (o) => o.status === 'refunding' || o.status === 'refunded'
       );
     }
+    if (activeTab === 'cancelled') {
+      return orders.filter((o) => o.status === 'cancelled');
+    }
     return orders.filter((o) => o.status === activeTab);
   }, [orders, activeTab]);
 
@@ -138,12 +143,13 @@ export default function Orders() {
     e.stopPropagation();
     switch (action) {
       case 'cancel':
-        if (confirm('确定要取消该订单吗？')) {
+        if (confirm('确定要取消该订单吗？取消后库存将自动返还。')) {
           try {
-            await ordersApi.updateStatus(order.id, 'refunded');
+            await ordersApi.cancelOrder(order.id);
             fetchOrders();
           } catch (err) {
             console.error('取消订单失败:', err);
+            alert((err as Error).message || '取消订单失败');
           }
         }
         break;
@@ -287,6 +293,16 @@ export default function Orders() {
               </button>
             )}
           </>
+        );
+      case 'cancelled':
+        return (
+          <button
+            className={primaryBtnClass}
+            onClick={(e) => handleAction(e, 'rebuy', order)}
+          >
+            <ShoppingBag className="w-4 h-4 mr-1 inline" />
+            再次购买
+          </button>
         );
       default:
         return null;

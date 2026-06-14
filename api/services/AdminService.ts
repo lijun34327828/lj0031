@@ -1,4 +1,4 @@
-import { orderRepository, type Order } from '../data/OrderRepository'
+import { orderRepository } from '../data/OrderRepository'
 import { partRepository, type Part } from '../data/PartRepository'
 import { productRepository } from '../data/ProductRepository'
 
@@ -23,7 +23,7 @@ function formatDate(date: Date): string {
   return `${yyyy}-${mm}-${dd}`
 }
 
-const NON_SALES_STATUSES = new Set(['refunded', 'refunding'])
+const NON_SALES_STATUSES = new Set(['refunded', 'refunding', 'cancelled'])
 
 class AdminService {
   async getDashboardStats(): Promise<DashboardStats> {
@@ -34,12 +34,10 @@ class AdminService {
     ])
 
     const todayStart = startOfToday()
-    const todayOrders = orders.filter((o) => new Date(o.createdAt) >= todayStart)
+    const todayAllOrders = orders.filter((o) => new Date(o.createdAt) >= todayStart)
+    const todayOrders = todayAllOrders.filter((o) => !NON_SALES_STATUSES.has(o.status))
 
-    const todaySales = todayOrders.reduce(
-      (sum, o) => sum + (!NON_SALES_STATUSES.has(o.status) ? o.totalAmount : 0),
-      0
-    )
+    const todaySales = todayOrders.reduce((sum, o) => sum + o.totalAmount, 0)
 
     const lowStockCount = parts.filter((p) => p.stock <= 10).length
 
