@@ -1,0 +1,20 @@
+[
+  {
+    "id": "usr001",
+    "username": "admin",
+    "role": "admin",
+    "createdAt": "2026-01-01T08:00:00Z"
+  },
+  {
+    "id": "usr002",
+    "username": "user1",
+    "role": "user",
+    "createdAt": "2026-02-10T09:30:00Z"
+  },
+  {
+    "id": "usr003",
+    "username": "user2",
+    "role": "user",
+    "createdAt": "2026-03-05T14:20:00Z"
+  }
+]

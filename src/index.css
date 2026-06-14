@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Noto Serif SC", serif;
+  line-height: 1.6;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1A1A2E 0%, #2A2A3E 100%);
+  color: #FFFFF0;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #B76E79 #1A1A2E;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #1A1A2E;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #B76E79 0%, #D4AF37 100%);
+  border-radius: 4px;
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 rounded-lg font-medium text-white transition-all duration-300;
+    background: linear-gradient(135deg, #B76E79 0%, #8B4A54 100%);
+    box-shadow: 0 4px 15px rgba(183, 110, 121, 0.4);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(183, 110, 121, 0.6);
+  }
+
+  .btn-gold {
+    @apply px-6 py-3 rounded-lg font-medium text-ink transition-all duration-300;
+    background: linear-gradient(135deg, #D4AF37 0%, #E8CC6A 100%);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+  }
+
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(212, 175, 55, 0.6);
+  }
+
+  .btn-outline {
+    @apply px-6 py-3 rounded-lg font-medium transition-all duration-300 border-2;
+    border-color: #D4AF37;
+    color: #D4AF37;
+    background: transparent;
+  }
+
+  .btn-outline:hover {
+    background: rgba(212, 175, 55, 0.1);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  }
+
+  .card {
+    @apply rounded-xl p-6 transition-all duration-300;
+    background: linear-gradient(145deg, rgba(42, 42, 62, 0.8) 0%, rgba(26, 26, 46, 0.9) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+  }
+
+  .card:hover {
+    border-color: rgba(212, 175, 55, 0.5);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(212, 175, 55, 0.1);
+  }
+
+  .card-ivory {
+    @apply rounded-xl p-6 transition-all duration-300;
+    background: linear-gradient(145deg, #FFFFF0 0%, #F5F5E6 100%);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+  }
+
+  .card-ivory:hover {
+    box-shadow: 0 10px 40px rgba(212, 175, 55, 0.2);
+    transform: translateY(-4px);
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-lg outline-none transition-all duration-300;
+    background: rgba(26, 26, 46, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: #FFFFF0;
+  }
+
+  .input-field:focus {
+    border-color: #D4AF37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+  }
+
+  .input-field::placeholder {
+    color: rgba(255, 255, 240, 0.4);
+  }
+
+  .gold-text {
+    background: linear-gradient(135deg, #D4AF37 0%, #E8CC6A 50%, #D4AF37 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gold-text-animated {
+    background: linear-gradient(135deg, #D4AF37 0%, #E8CC6A 50%, #D4AF37 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shine 3s linear infinite;
+  }
+
+  .divider-gold {
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, #D4AF37 50%, transparent 100%);
+  }
+
+  .spotlight {
+    background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+  }
+
+  .tab-active {
+    background: linear-gradient(135deg, #B76E79 0%, #8B4A54 100%);
+    color: white;
+  }
+
+  .badge-status {
+    @apply px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .showcase-bg {
+    background: 
+      radial-gradient(ellipse 60% 50% at 50% 40%, rgba(212, 175, 55, 0.15) 0%, transparent 70%),
+      linear-gradient(180deg, #2A2A3E 0%, #1A1A2E 100%);
+  }
+}

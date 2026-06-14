@@ -1,0 +1,313 @@
+[
+  {
+    "id": "ord001",
+    "orderNo": "SP202606010001",
+    "userId": "usr002",
+    "items": [
+      {
+        "type": "product",
+        "productId": "prod001",
+        "name": "经典和田玉平安扣项链",
+        "price": 988,
+        "quantity": 1,
+        "image": "https://picsum.photos/seed/prod001_1/400/400"
+      },
+      {
+        "type": "product",
+        "productId": "prod007",
+        "name": "小天鹅银饰手链套装",
+        "price": 298,
+        "quantity": 1,
+        "image": "https://picsum.photos/seed/prod007_1/400/400"
+      }
+    ],
+    "totalAmount": 1286,
+    "status": "pending_making",
+    "address": {
+      "name": "张小姐",
+      "phone": "13812345678",
+      "province": "浙江省",
+      "city": "杭州市",
+      "district": "西湖区",
+      "detail": "文三路123号翡翠花园5栋2单元801"
+    },
+    "createdAt": "2026-06-01T09:20:00Z",
+    "updatedAt": "2026-06-01T09:20:00Z"
+  },
+  {
+    "id": "ord002",
+    "orderNo": "SP202606020002",
+    "userId": "usr003",
+    "items": [
+      {
+        "type": "custom",
+        "templateId": "tpl001",
+        "name": "樱花粉晶甜美定制",
+        "accessoryId": "acc001",
+        "pendantId": "pen003",
+        "ropeId": "rope004",
+        "price": 494,
+        "quantity": 2,
+        "image": "https://picsum.photos/seed/tpl001/400/400"
+      }
+    ],
+    "totalAmount": 988,
+    "status": "making",
+    "address": {
+      "name": "李先生",
+      "phone": "13987654321",
+      "province": "广东省",
+      "city": "深圳市",
+      "district": "南山区",
+      "detail": "科技园南路88号腾讯大厦20楼"
+    },
+    "createdAt": "2026-06-02T14:35:00Z",
+    "updatedAt": "2026-06-03T10:00:00Z"
+  },
+  {
+    "id": "ord003",
+    "orderNo": "SP202606030003",
+    "userId": "usr002",
+    "items": [
+      {
+        "type": "product",
+        "productId": "prod004",
+        "name": "貔貅黑曜石手串",
+        "price": 368,
+        "quantity": 1,
+        "image": "https://picsum.photos/seed/prod004_1/400/400"
+      },
+      {
+        "type": "custom",
+        "templateId": "tpl002",
+        "name": "财运亨通貔貅套装",
+        "accessoryId": "acc005",
+        "pendantId": "pen005",
+        "ropeId": "rope001",
+        "price": 374,
+        "quantity": 1,
+        "image": "https://picsum.photos/seed/tpl002/400/400"
+      }
+    ],
+    "totalAmount": 742,
+    "status": "pending_shipment",
+    "address": {
+      "name": "张小姐",
+      "phone": "13812345678",
+      "province": "浙江省",
+      "city": "杭州市",
+      "district": "西湖区",
+      "detail": "文三路123号翡翠花园5栋2单元801"
+    },
+    "createdAt": "2026-06-03T11:50:00Z",
+    "updatedAt": "2026-06-05T16:30:00Z"
+  },
+  {
+    "id": "ord004",
+    "orderNo": "SP202606040004",
+    "userId": "usr003",
+    "items": [
+      {
+        "type": "product",
+        "productId": "prod008",
+        "name": "月光石心形情侣项链",
+        "price": 498,
+        "quantity": 1,
+        "image": "https://picsum.photos/seed/prod008_1/400/400"
+      }
+    ],
+    "totalAmount": 498,
+    "status": "shipped",
+    "logistics": {
+      "company": "顺丰速运",
+      "trackingNo": "SF1234567890123",
+      "trackingUrl": "https://www.sf-express.com/cn/sc/dynamic_function/waybill/",
+      "estimatedTime": "2026-06-10",
+      "timeline": [
+        {
+          "time": "2026-06-06T08:30:00Z",
+          "status": "已发货",
+          "location": "深圳市福田区集散中心"
+        },
+        {
+          "time": "2026-06-06T12:15:00Z",
+          "status": "运输中",
+          "location": "深圳航空转运中心"
+        },
+        {
+          "time": "2026-06-07T06:40:00Z",
+          "status": "运输中",
+          "location": "广州白云国际机场"
+        },
+        {
+          "time": "2026-06-07T14:20:00Z",
+          "status": "运输中",
+          "location": "杭州萧山转运中心"
+        },
+        {
+          "time": "2026-06-08T08:00:00Z",
+          "status": "派送中",
+          "location": "杭州市西湖区文三路营业点"
+        }
+      ]
+    },
+    "address": {
+      "name": "王先生",
+      "phone": "13987654321",
+      "province": "广东省",
+      "city": "广州市",
+      "district": "天河区",
+      "detail": "珠江新城花城大道66号国金中心西塔32楼"
+    },
+    "createdAt": "2026-06-04T16:10:00Z",
+    "updatedAt": "2026-06-06T08:30:00Z"
+  },
+  {
+    "id": "ord005",
+    "orderNo": "SP202606050005",
+    "userId": "usr002",
+    "items": [
+      {
+        "type": "product",
+        "productId": "prod002",
+        "name": "999足金弥勒佛红绳手链",
+        "price": 1888,
+        "quantity": 1,
+        "image": "https://picsum.photos/seed/prod002_1/400/400"
+      },
+      {
+        "type": "product",
+        "productId": "prod005",
+        "name": "珍珠贝母蝴蝶吊坠耳环套装",
+        "price": 568,
+        "quantity": 1,
+        "image": "https://picsum.photos/seed/prod005_1/400/400"
+      }
+    ],
+    "totalAmount": 2456,
+    "status": "delivered",
+    "logistics": {
+      "company": "京东物流",
+      "trackingNo": "JD9876543210987",
+      "trackingUrl": "https://www.jdl.com/",
+      "deliveredAt": "2026-06-08T14:25:00Z",
+      "timeline": [
+        {
+          "time": "2026-06-05T18:00:00Z",
+          "status": "已发货",
+          "location": "上海浦东仓储中心"
+        },
+        {
+          "time": "2026-06-06T05:30:00Z",
+          "status": "运输中",
+          "location": "上海青浦转运中心"
+        },
+        {
+          "time": "2026-06-06T16:45:00Z",
+          "status": "运输中",
+          "location": "杭州转运中心"
+        },
+        {
+          "time": "2026-06-07T09:10:00Z",
+          "status": "派送中",
+          "location": "杭州市西湖区派送站"
+        },
+        {
+          "time": "2026-06-08T14:25:00Z",
+          "status": "已签收",
+          "location": "杭州市西湖区文三路翡翠花园"
+        }
+      ]
+    },
+    "address": {
+      "name": "张小姐",
+      "phone": "13812345678",
+      "province": "浙江省",
+      "city": "杭州市",
+      "district": "西湖区",
+      "detail": "文三路123号翡翠花园5栋2单元801"
+    },
+    "createdAt": "2026-06-05T10:05:00Z",
+    "updatedAt": "2026-06-08T14:25:00Z"
+  },
+  {
+    "id": "ord006",
+    "orderNo": "SP202606060006",
+    "userId": "usr003",
+    "items": [
+      {
+        "type": "product",
+        "productId": "prod003",
+        "name": "紫水晶优雅锁骨链",
+        "price": 458,
+        "quantity": 1,
+        "image": "https://picsum.photos/seed/prod003_1/400/400"
+      },
+      {
+        "type": "product",
+        "productId": "prod006",
+        "name": "南红玛瑙水滴耳坠",
+        "price": 528,
+        "quantity": 1,
+        "image": "https://picsum.photos/seed/prod006_1/400/400"
+      }
+    ],
+    "totalAmount": 986,
+    "status": "refunding",
+    "logistics": {
+      "company": "圆通速递",
+      "trackingNo": "YT1122334455667",
+      "trackingUrl": "https://www.yto.net.cn/",
+      "deliveredAt": "2026-06-09T11:00:00Z",
+      "timeline": [
+        {
+          "time": "2026-06-06T19:30:00Z",
+          "status": "已发货",
+          "location": "深圳市南山区科技园营业点"
+        },
+        {
+          "time": "2026-06-07T08:20:00Z",
+          "status": "运输中",
+          "location": "深圳转运中心"
+        },
+        {
+          "time": "2026-06-08T03:15:00Z",
+          "status": "运输中",
+          "location": "东莞分拨中心"
+        },
+        {
+          "time": "2026-06-08T18:40:00Z",
+          "status": "运输中",
+          "location": "深圳转运中心"
+        },
+        {
+          "time": "2026-06-09T08:00:00Z",
+          "status": "派送中",
+          "location": "深圳市南山区派送站"
+        },
+        {
+          "time": "2026-06-09T11:00:00Z",
+          "status": "已签收",
+          "location": "深圳市南山区科技园腾讯大厦前台"
+        }
+      ]
+    },
+    "afterSales": {
+      "type": "return",
+      "reason": "收到商品发现紫水晶有细微裂纹，与图片描述不符",
+      "status": "processing",
+      "appliedAt": "2026-06-10T09:15:00Z",
+      "description": "希望能够全额退款，商品已拍照留证"
+    },
+    "address": {
+      "name": "李先生",
+      "phone": "13987654321",
+      "province": "广东省",
+      "city": "深圳市",
+      "district": "南山区",
+      "detail": "科技园南路88号腾讯大厦20楼"
+    },
+    "createdAt": "2026-06-06T15:40:00Z",
+    "updatedAt": "2026-06-10T09:15:00Z"
+  }
+]

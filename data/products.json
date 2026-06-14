@@ -1,0 +1,173 @@
+[
+  {
+    "id": "prod001",
+    "name": "经典和田玉平安扣项链",
+    "category": "necklace",
+    "price": 988,
+    "stock": 15,
+    "images": [
+      "https://picsum.photos/seed/prod001_1/600/600",
+      "https://picsum.photos/seed/prod001_2/600/600",
+      "https://picsum.photos/seed/prod001_3/600/600"
+    ],
+    "description": "精选天然和田玉平安扣，温润细腻，搭配925银链，简约大气，寓意平安吉祥，是送礼自戴的不二之选。",
+    "specs": [
+      { "name": "颜色", "value": "青白色" },
+      { "name": "材质", "value": "和田玉+925银" },
+      { "name": "尺寸", "value": "平安扣直径25mm" },
+      { "name": "链长", "value": "45cm可调节" }
+    ],
+    "sales": 326,
+    "isHot": true,
+    "createdAt": "2026-02-20T10:00:00Z"
+  },
+  {
+    "id": "prod002",
+    "name": "999足金弥勒佛红绳手链",
+    "category": "bracelet",
+    "price": 1888,
+    "stock": 8,
+    "images": [
+      "https://picsum.photos/seed/prod002_1/600/600",
+      "https://picsum.photos/seed/prod002_2/600/600"
+    ],
+    "description": "999足金打造笑口常开弥勒佛，搭配手工编织本命年红绳，福气满满，招财纳福。",
+    "specs": [
+      { "name": "颜色", "value": "金黄色+正红色" },
+      { "name": "材质", "value": "999足金+锦纶线" },
+      { "name": "金重", "value": "约1.8g" },
+      { "name": "尺寸", "value": "可调节15-20cm" }
+    ],
+    "sales": 158,
+    "isHot": true,
+    "createdAt": "2026-02-25T10:00:00Z"
+  },
+  {
+    "id": "prod003",
+    "name": "紫水晶优雅锁骨链",
+    "category": "necklace",
+    "price": 458,
+    "stock": 35,
+    "images": [
+      "https://picsum.photos/seed/prod003_1/600/600",
+      "https://picsum.photos/seed/prod003_2/600/600"
+    ],
+    "description": "天然乌拉圭紫水晶主石，925银镶嵌工艺，神秘浪漫，提升个人魅力与智慧。",
+    "specs": [
+      { "name": "颜色", "value": "深紫色" },
+      { "name": "材质", "value": "天然紫水晶+925银" },
+      { "name": "主石尺寸", "value": "10mm×14mm" },
+      { "name": "链长", "value": "40+5cm延长链" }
+    ],
+    "sales": 245,
+    "isHot": false,
+    "createdAt": "2026-03-01T10:00:00Z"
+  },
+  {
+    "id": "prod004",
+    "name": "貔貅黑曜石手串",
+    "category": "bracelet",
+    "price": 368,
+    "stock": 50,
+    "images": [
+      "https://picsum.photos/seed/prod004_1/600/600",
+      "https://picsum.photos/seed/prod004_2/600/600",
+      "https://picsum.photos/seed/prod004_3/600/600"
+    ],
+    "description": "天然冰种黑曜石搭配精雕貔貅，招财辟邪，男士女士皆可佩戴，是事业财运的守护石。",
+    "specs": [
+      { "name": "颜色", "value": "黑色" },
+      { "name": "材质", "value": "冰种黑曜石" },
+      { "name": "珠子直径", "value": "14mm" },
+      { "name": "手围", "value": "16-19cm" }
+    ],
+    "sales": 412,
+    "isHot": true,
+    "createdAt": "2026-03-05T10:00:00Z"
+  },
+  {
+    "id": "prod005",
+    "name": "珍珠贝母蝴蝶吊坠耳环套装",
+    "category": "set",
+    "price": 568,
+    "stock": 18,
+    "images": [
+      "https://picsum.photos/seed/prod005_1/600/600",
+      "https://picsum.photos/seed/prod005_2/600/600"
+    ],
+    "description": "深海珍珠贝母雕刻蝴蝶造型，吊坠耳环一套两用，优雅灵动，光彩流转。",
+    "specs": [
+      { "name": "颜色", "value": "珍珠白" },
+      { "name": "材质", "value": "珍珠贝母+925银" },
+      { "name": "吊坠尺寸", "value": "18mm×20mm" },
+      { "name": "耳环尺寸", "value": "12mm×14mm" }
+    ],
+    "sales": 89,
+    "isHot": false,
+    "createdAt": "2026-03-10T10:00:00Z"
+  },
+  {
+    "id": "prod006",
+    "name": "南红玛瑙水滴耳坠",
+    "category": "earring",
+    "price": 528,
+    "stock": 22,
+    "images": [
+      "https://picsum.photos/seed/prod006_1/600/600",
+      "https://picsum.photos/seed/prod006_2/600/600"
+    ],
+    "description": "凉山南红玛瑙水滴形耳坠，色泽红润饱满，925银耳钩防过敏，古典优雅。",
+    "specs": [
+      { "name": "颜色", "value": "柿子红" },
+      { "name": "材质", "value": "南红玛瑙+925银" },
+      { "name": "主石尺寸", "value": "8mm×12mm" },
+      { "name": "总长度", "value": "35mm" }
+    ],
+    "sales": 136,
+    "isHot": false,
+    "createdAt": "2026-03-15T10:00:00Z"
+  },
+  {
+    "id": "prod007",
+    "name": "小天鹅银饰手链套装",
+    "category": "bracelet",
+    "price": 298,
+    "stock": 60,
+    "images": [
+      "https://picsum.photos/seed/prod007_1/600/600",
+      "https://picsum.photos/seed/prod007_2/600/600"
+    ],
+    "description": "优雅小天鹅造型925银手链，镶嵌璀璨锆石，时尚精致，日常佩戴首选。",
+    "specs": [
+      { "name": "颜色", "value": "白金色" },
+      { "name": "材质", "value": "925银+锆石" },
+      { "name": "尺寸", "value": "16+3cm延长链" },
+      { "name": "天鹅尺寸", "value": "10mm×12mm" }
+    ],
+    "sales": 567,
+    "isHot": true,
+    "createdAt": "2026-03-20T10:00:00Z"
+  },
+  {
+    "id": "prod008",
+    "name": "月光石心形情侣项链",
+    "category": "necklace",
+    "price": 498,
+    "stock": 25,
+    "images": [
+      "https://picsum.photos/seed/prod008_1/600/600",
+      "https://picsum.photos/seed/prod008_2/600/600",
+      "https://picsum.photos/seed/prod008_3/600/600"
+    ],
+    "description": "蓝月光石心形吊坠情侣款，浪漫月光效应，寓意心心相印，情人节礼物首选。",
+    "specs": [
+      { "name": "颜色", "value": "乳白色" },
+      { "name": "材质", "value": "蓝月光石+925银" },
+      { "name": "吊坠尺寸", "value": "12mm×12mm" },
+      { "name": "链长", "value": "女45cm/男55cm" }
+    ],
+    "sales": 198,
+    "isHot": true,
+    "createdAt": "2026-03-25T10:00:00Z"
+  }
+]

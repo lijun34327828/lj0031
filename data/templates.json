@@ -1,0 +1,52 @@
+[
+  {
+    "id": "tpl001",
+    "name": "樱花粉晶甜美定制",
+    "accessoryId": "acc001",
+    "pendantId": "pen003",
+    "ropeId": "rope004",
+    "totalPrice": 494,
+    "isPublished": true,
+    "createdAt": "2026-04-01T10:00:00Z"
+  },
+  {
+    "id": "tpl002",
+    "name": "财运亨通貔貅套装",
+    "accessoryId": "acc005",
+    "pendantId": "pen005",
+    "ropeId": "rope001",
+    "totalPrice": 374,
+    "isPublished": true,
+    "createdAt": "2026-04-05T10:00:00Z"
+  },
+  {
+    "id": "tpl003",
+    "name": "优雅气质贝母蝴蝶",
+    "accessoryId": "acc003",
+    "pendantId": "pen006",
+    "ropeId": "rope006",
+    "totalPrice": 824,
+    "isPublished": true,
+    "createdAt": "2026-04-10T10:00:00Z"
+  },
+  {
+    "id": "tpl004",
+    "name": "禅意莲花月光石",
+    "accessoryId": "acc008",
+    "pendantId": "pen010",
+    "ropeId": "rope005",
+    "totalPrice": 451,
+    "isPublished": true,
+    "createdAt": "2026-04-15T10:00:00Z"
+  },
+  {
+    "id": "tpl005",
+    "name": "高贵金发晶招财",
+    "accessoryId": "acc009",
+    "pendantId": "pen009",
+    "ropeId": "rope008",
+    "totalPrice": 1104,
+    "isPublished": true,
+    "createdAt": "2026-04-20T10:00:00Z"
+  }
+]
